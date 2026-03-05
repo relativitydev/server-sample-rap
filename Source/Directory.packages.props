@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="BCrypt-Official" Version="0.1.109" />
+    <PackageVersion Include="BCrypt.Net-Core" Version="1.6.0" />
+    <PackageVersion Include="Castle.Core" Version="3.3.0" />
+    <PackageVersion Include="Castle.Windsor" Version="3.3.0" />
+    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.2.3" />
+    <PackageVersion Include="Microsoft.AspNet.Razor" Version="3.2.3" />
+    <PackageVersion Include="Microsoft.AspNet.WebPages" Version="3.2.3" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Web.Infrastructure" Version="1.0.0.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="6.0.8" />
+    <PackageVersion Include="Relativity.Platform.Agent.WorkloadDiscovery.SDK" Version="0.2.1"/>
+    <PackageVersion Include="Relativity.Server.Agent.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.API.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.Application.SDK" Version="5000.0.4"/>
+    <PackageVersion Include="Relativity.Server.ARM.SDK" Version="24000.0.4"/>
+    <PackageVersion Include="Relativity.Server.Audit.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.CustomPages.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.DataTransfer.SDK" Version="24000.1.1"/>
+    <PackageVersion Include="Relativity.Server.DataVisualization.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.DocumentViewer.SDK" Version="5000.0.4"/>
+    <PackageVersion Include="Relativity.Server.DtSearch.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Environment.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.EventHandler.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.Extensibility.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Identity.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Imaging.SDK" Version="24000.1.0"/>
+    <PackageVersion Include="Relativity.Server.Import.SDK" Version="24000.1.1"/>
+    <PackageVersion Include="Relativity.Server.Infrastructure.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Kepler.Client.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Kepler.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Logging.Interfaces.SDK" Version="5000.1.1"/>
+    <PackageVersion Include="Relativity.Server.Logging.SDK" Version="5000.1.1"/>
+    <PackageVersion Include="Relativity.Server.Notifications.SDK" Version="24000.2.0"/>
+    <PackageVersion Include="Relativity.Server.OAuth2.Implicit.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.OAuth2.Interfaces.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.OAuth2.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.ObjectManager.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.ObjectModel.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.OutsideIn.FI.Win32.SDK" Version="2024.11.0" />
+    <PackageVersion Include="Relativity.Server.Processing.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Productions.SDK" Version="24000.0.0"/>
+    <PackageVersion Include="Relativity.Server.Review.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Rsapi.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.SearchTermsReport.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Services.DataContracts.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Services.Interfaces.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Shared.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.APM.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.DataContracts.Shared.SDK" Version="5000.0.0"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.MetricsCollection.Interfaces.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.MetricsCollection.SDK" Version="5000.0.0"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.Services.Interfaces.SDK" Version="5000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Testing.Framework.Api.SDK" Version="5000.1.0"/>
+    <PackageVersion Include="Relativity.Server.Testing.Framework.SDK" Version="5000.1.0"/>
+    <PackageVersion Include="Relativity.Server.Transfer.SDK" Version="24000.0.1"/>
+    <PackageVersion Include="Relativity.Server.Utility.SDK" Version="5000.0.0"/>
+    <PackageVersion Include="Relativity.Toggles" Version="1.5.0"/>
+    <PackageVersion Include="System.Buffers" Version="4.5.1" />
+    <PackageVersion Include="System.Memory" Version="4.5.5" />
+    <PackageVersion Include="System.Numerics.Vectors" Version="4.5.0" />
+    <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
+    <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+  </ItemGroup>
+</Project>

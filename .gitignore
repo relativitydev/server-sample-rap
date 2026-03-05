@@ -1,0 +1,13 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/Source/.vs
+/Source/**/bin
+/Source/**/obj
+/Source/SampleRap.CustomPage/node_modules
+*.user
+/Artifacts
+/Source/SampleRap.CustomPage/SampleRap.CustomPage/node_modules/bootstrap/dist
+/Source/SampleRap.CustomPage/SampleRap.CustomPage
