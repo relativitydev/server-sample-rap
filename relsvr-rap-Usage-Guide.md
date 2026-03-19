@@ -12,13 +12,13 @@ relsvr-rap build --source <path> --input <file> --version <version> --relativity
 
 | Parameter | Required | Type | Description |
 |-----------|----------|------|-------------|
-| └──source` | Yes | String | Repository root for the RAP build. Paths inside the input XML are resolved from this directory. |
-| └──input` | Yes | String | Path to the RAP build XML (for example, `DevelopmentScripts\build.xml`). Can be absolute or relative to └──source`. |
-| └──version` | Yes | String | RAP package version (for example, `1.0.0.0`). |
-| └──relativity-server-release` | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`). |
-| └──warnings-as-errors` | No | Boolean | Treat warnings as build failures when set to `true`. |
-| └──log-file` | No | String | File path for build logs (for example, `Artifacts\Logs\rapbuild.log`). |
-| └──log-level` | No | String | Logging verbosity. Typical values: `Debug`, `Information`, `Warning`, `Error`, `Fatal`. |
+| --source | Yes | String | Repository root for the RAP build. Paths inside the input XML are resolved from this directory. |
+| --input | Yes | String | Path to the RAP build XML (for example, `DevelopmentScripts\build.xml`). Can be absolute or relative to --source. |
+| --version | Yes | String | RAP package version (for example, `1.0.0.0`). |
+| --relativity-server-release | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`). |
+| --warnings-as-errors | No | Boolean | Treat warnings as build failures when set to `true`. |
+| --log-file | No | String | File path for build logs (for example, `Artifacts\Logs\rapbuild.log`). |
+| --log-level | No | String | Logging verbosity. Typical values: `Debug`, `Information`, `Warning`, `Error`, `Fatal`. |
 
 ## Quick Start for This Repository
 
@@ -26,7 +26,7 @@ From the repo root (`server-sample-rap`):
 
 ```powershell
 relsvr-rap build `
-Sour  --source "C:\Projects\MyRelativityApp" `
+  --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.0.0.0" `
   --relativity-server-release 2024 `
