@@ -10,7 +10,7 @@
 <body>
     <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
         <div class="container-fluid">
-            @Html.ActionLink("Platform Runtime Custom Page", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            @Html.ActionLink("Sample RAP Custom Page", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -25,7 +25,7 @@
         @RenderBody()
         <hr />
         <footer>
-            <p>&copy; @DateTime.Now.Year - Adam's REALLY COOL AERO ASP.NET Application</p>
+            <p>&copy; @DateTime.Now.Year This is the Sample RAP custom page.</p>
             <p>Generated @DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</p>
         </footer>
     </div>

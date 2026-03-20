@@ -87,7 +87,7 @@ MyRelativityApplication/
 
 ## build.xml Configuration
 
-The XML file provided to └──input` defines what goes into the RAP package.
+The XML file provided to --input defines what goes into the RAP package.
 
 ```xml
 <BuildTools>
@@ -142,8 +142,8 @@ Artifacts/
 | Error | Cause | Solution |
 |-------|-------|----------|
 | `relsvr-rap` is not recognized | Tool not installed or not on `PATH` | Install the tool and ensure your shell can resolve `relsvr-rap` |
-| Source directory does not exist | Invalid └──source` path | Verify the path exists and is readable |
-| Project input file does not exist | Invalid └──input` path | Ensure `DevelopmentScripts\build.xml` exists at the specified location |
+| Source directory does not exist | Invalid source` path | Verify the path exists and is readable |
+| Project input file does not exist | Invalid input` path | Ensure `DevelopmentScripts\build.xml` exists at the specified location |
 | Assembly not found in schema | `build.xml` and `application.xml` are out of sync | Add/update the assembly entry in `application.xml` |
 | Custom page GUID mismatch | GUID differs between files | Ensure the same GUID is used in both files |
 
