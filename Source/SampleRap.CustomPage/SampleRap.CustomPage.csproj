@@ -58,17 +58,11 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Microsoft.Web.Infrastructure" />
-    <PackageReference Include="Relativity.Platform.Agent.WorkloadDiscovery.SDK" />
     <PackageReference Include="Relativity.Server.API.SDK" />
     <PackageReference Include="Relativity.Server.CustomPages.SDK">
       <IncludeAssets>compile; runtime; build; native; analyzers; buildtransitive</IncludeAssets>
       <ExcludeAssets>contentFiles</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="Relativity.Server.Kepler.SDK" />
-    <PackageReference Include="Relativity.Server.ObjectManager.SDK" />
-    <PackageReference Include="Relativity.Server.Services.DataContracts.SDK" />
-    <PackageReference Include="Relativity.Server.Services.Interfaces.SDK" />
-    <PackageReference Include="Relativity.Server.Shared.SDK" />
     <PackageReference Include="System.Buffers" />
     <PackageReference Include="System.Memory" />
     <PackageReference Include="System.Numerics.Vectors" />
