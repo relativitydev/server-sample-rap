@@ -1,0 +1,17 @@
+<BuildTools>
+  <RAPBuilder>
+    <Applications>
+      <Application name="SampleRap" >
+        <Destination>Artifacts\SampleRap.rap</Destination>
+        <ApplicationSchema>ApplicationsXML/application.xml</ApplicationSchema>
+        <Assemblies>
+          <Assembly>Source\SampleRap\bin\SampleRap.dll</Assembly>
+        </Assemblies>
+        <ResourceFiles />
+         <CustomPages>
+          <CustomPage guid="a412cfce-098d-4339-96ba-72933ac2e707">Source\SampleRap.CustomPage\SampleRap.CustomPage</CustomPage>
+        </CustomPages>
+      </Application>
+    </Applications>
+  </RAPBuilder>
+</BuildTools>

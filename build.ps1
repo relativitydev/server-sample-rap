@@ -1,0 +1,112 @@
+<#
+.SYNOPSIS
+    Builds the SampleRap Relativity Application Package (RAP).
+
+.DESCRIPTION
+    Restores NuGet and npm packages, compiles the solution with MSBuild,
+    and packages the output into a RAP file using the relsvr-rap CLI.
+
+.PARAMETER AssemblyVersion
+    The three-part version number to embed in the assembly versions (e.g. "1.0.0").
+    Defaults to "1.0.0". Note that this version is independent of the RAP version.
+    This means that the assemblies in the RAP can have a different version number than the RAP itself, if desired.
+    Separating this versions can be useful if the RAP repository is also being used to build libraries
+    that are consumed by other projects, as it allows the library versions to be updated without changing the RAP version.
+
+.PARAMETER RAPVersion
+    The four-part version number to embed in the RAP (e.g. "1.0.0.0").
+    Defaults to "1.0.0.0". Note that this version is independent of the assembly versions in the project files.
+
+.PARAMETER RelativityServerRelease
+    The Relativity Server release year the RAP is targeting.
+    Must be one of: "2024", "2025", "2026".
+    Defaults to "2024".
+
+.PARAMETER Configuration
+    The MSBuild build configuration to use (e.g. "Debug" or "Release").
+    Defaults to "Release".
+
+.EXAMPLE
+    .\build.ps1
+
+.EXAMPLE
+    .\build.ps1 -RAPVersion "2.0.0.0" -RelativityServerRelease "2025" -Configuration "Debug"
+#>
+[CmdletBinding()]
+param(
+    [string]$AssemblyVersion = "1.0.0",
+
+    [string]$RAPVersion = "1.0.0.0",
+
+    [ValidateSet("2024", "2025", "2026")]
+    [string]$RelativityServerRelease = "2024",
+
+    [string]$Configuration = "Release"
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$ArtifactsDir = Join-Path $PSScriptRoot "Artifacts"
+$LogsDir = Join-Path $ArtifactsDir "Logs"
+$LogFilePath = Join-Path $LogsDir "buildsummary.log"
+$ErrorLogFilePath = Join-Path $LogsDir "builderrors.log"
+
+function Step([string]$Message) {
+    Write-Host ""
+    Write-Host "==> $Message" -ForegroundColor Cyan
+}
+
+# ---------------------------------------------------------------------------
+# 1. Verify Relativity.Server.RAPTool is installed
+# ---------------------------------------------------------------------------
+Step "Checking that Relativity.Server.RAPTool dotnet tool is installed"
+
+$installedTool = dotnet tool list --global | Select-String "Relativity.Server.RAPTool"
+if ($LASTEXITCODE -ne 0 -or -not $installedTool) {
+    throw "The 'Relativity.Server.RAPTool' dotnet tool is not installed. Install it with: dotnet tool install --global Relativity.Server.RAPTool"
+}
+
+# ---------------------------------------------------------------------------
+# 2. Restore NuGet and npm packages
+# ---------------------------------------------------------------------------
+Step "Restoring NuGet packages for SampleRap.sln"
+
+dotnet restore "$PSScriptRoot\Source\SampleRap.sln"
+if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed." }
+
+Step "Restoring npm packages for SampleRap.CustomPage"
+Set-Location "$PSScriptRoot\Source\SampleRap.CustomPage\"
+npm install
+if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
+Set-Location $PSScriptRoot
+
+# ---------------------------------------------------------------------------
+# 3. Build the solution
+# ---------------------------------------------------------------------------
+Step "Building SampleRap.sln (configuration: $Configuration)"
+msbuild @("$PSScriptRoot\Source\SampleRap.sln",
+        ("/property:Configuration=$Configuration"),
+        ("/property:Version=$AssemblyVersion"),
+        ("/consoleloggerparameters:Summary"),
+        ("/property:PublishWebProjects=True"),
+        ("/nodeReuse:False"),
+        ("/maxcpucount"),
+        ("/nologo"),
+        ("/fileloggerparameters1:LogFile=$LogFilePath"),
+        ("/fileloggerparameters2:errorsonly;LogFile=$ErrorLogFilePath"))
+if ($LASTEXITCODE -ne 0) { throw "msbuild failed." }
+
+# ---------------------------------------------------------------------------
+# 4. Build the RAP
+# ---------------------------------------------------------------------------
+Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServerRelease)"
+
+relsvr-rap build `
+    --source "$PSScriptRoot" `
+    --input "DevelopmentScripts\build.xml" `
+    --version $RAPVersion `
+    --relativity-server-release $RelativityServerRelease `
+    --log-file "$LogsDir\rapbuild.log"
+if ($LASTEXITCODE -ne 0) { throw "relsvr-rap build failed." }
+
+Step "Done. RAP written to Artifacts\SampleRap.rap"
