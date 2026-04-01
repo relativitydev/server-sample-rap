@@ -6,9 +6,9 @@ This guide covers common issues you may encounter when using RAP Builder and how
 
 Before diving into specific issues, try these steps:
 
-1. **Enable verbose logging** to see detailed output:
+1. **Enable debug logging** to see detailed output:
    ```powershell
-   relsvr-rap build ... --log-level Verbose --log-file logs/debug.log
+   relsvr-rap build ... --log-level Debug --log-file logs/debug.log
    ```
 
 2. **Review the log file** in the `RAPBuilderLogs/` directory (or your custom location).
@@ -41,7 +41,7 @@ Before diving into specific issues, try these steps:
 
 3. Check file system permissions on the output directory.
 
-4. Enable verbose logging to see what happened:
+4. Enable debug logging to see what happened:
 
 ### Exit Code 1
 
@@ -181,7 +181,7 @@ Failed to parse build.xml: Invalid XML format
 
 **Solutions:**
 
-1. Validate your XML files with an XML validator or use `--log-level Verbose` to see parsing details.
+1. Validate your XML files with an XML validator or use `--log-level Debug` to see parsing details.
 
 2. Check for common XML issues:
    - Missing closing tags (e.g., `<Assembly>` without `</Assembly>`)
@@ -267,6 +267,6 @@ relsvr-rap : The term 'relsvr-rap' is not recognized as the name of a cmdlet, fu
 
 If you cannot resolve an issue using this guide:
 
-1. Run the build with `--log-level Verbose` and review the full log output.
+1. Run the build with `--log-level Debug` and review the full log output.
 2. Verify your `build.xml` and `application.xml` against the [Configuration Reference](configuration-reference.md).
 3. Contact Relativity developer support with your log file and configuration files.

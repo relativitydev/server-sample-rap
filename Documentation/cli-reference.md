@@ -53,7 +53,7 @@ relsvr-rap build --source . --input build.xml --version 1.0.0 --relativity-serve
 relsvr-rap build -s . -i build.xml -v 1.0.0 -r 2025
 ```
 
-### Build with Verbose Logging
+### Build with Debug Logging
 
 ```powershell
 relsvr-rap build `
@@ -61,7 +61,7 @@ relsvr-rap build `
   --input DevelopmentScripts/build.xml `
   --version 2.1.0.0 `
   --relativity-server-release 2025 `
-  --log-level Verbose `
+  --log-level Debug `
   --log-file logs/build-debug.log
 ```
 
