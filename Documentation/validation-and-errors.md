@@ -237,7 +237,7 @@ RAP Builder validates that Relativity SDK assemblies in your RAP reference the c
 ### SDK Mismatch Example
 
 ```
-[Warning] Assembly 'Relativity.ObjectManager.dll' version 12.1.0.0 does not match expected version 5000.0.2.0 for Relativity Server 2024
+[Error] Assembly 'Relativity.ObjectManager.dll' version 12.1.0.0 does not match expected version 5000.0.2.0 for Relativity Server 2024
 ```
 
 > **Caution:** Deploying a RAP with mismatched SDK versions may cause runtime errors in Relativity Server.
