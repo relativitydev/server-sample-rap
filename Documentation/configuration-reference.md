@@ -277,7 +277,7 @@ Relativity Server SDK packages are distributed via Relativity's Artifactory NuGe
     <add key="NuGet.org" value="https://api.nuget.org/v3/index.json"/>
     <!-- Use only one of the following public feeds depending on your geographic region. -->
     <add key="ServerArtifactoryNuGet" value="https://relativitypackageseastus.jfrog.io/artifactory/api/nuget/v3/server-nuget-virtual" />
-    <!-- <add key="ServerArtifactoryNuGet" value="https://relativitypackageswesteurope.jfrog.io/artifactory/api/nuget/v3/server-nuget-virtual" /> /-->
+    <!-- <add key="ServerArtifactoryNuGet" value="https://relativitypackageswesteurope.jfrog.io/artifactory/api/nuget/v3/server-nuget-virtual" /> -->
     <!--<add key="LocalNuGet" value="C:\MyLocalNuget" />-->
   </packageSources>
   <packageSourceMapping>
