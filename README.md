@@ -9,7 +9,7 @@ Before running the build, ensure the following tools are installed and available
 - **[.NET SDK](https://dotnet.microsoft.com/download)** — required for `dotnet restore`
 - **[Visual Studio 2022 or later](https://visualstudio.microsoft.com/vs/)** (or [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/)) — required to compile the solution; includes MSBuild. [MSBuild must also be added to the PATH Environment Variable](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild)
 - **[Node.js and npm](https://nodejs.org/)** — required to install front-end dependencies for the custom page
-- **[relsvr-rap CLI](relsvr-rap-Usage-Guide.md)** — Relativity's RAP build tool; install from the Relativity.Server.RAPTool NuGet package using `dotnet tool install --global Relativity.Server.RAPTool` or if the nupkg file is downloaded locally, it can be installed using `dotnet tool install --global Relativity.Server.RAPTool --add-source C:\path\to\local\folder`
+- **[relsvr-rap CLI](relsvr-rap-Usage-Guide.md)** — Relativity's RAP build tool; make sure it is copied to a location in the %PATH% environment variable
 
 ## Building
 
@@ -23,14 +23,15 @@ Run the build script from the repository root in PowerShell:
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `-Version` | `1.0.0.0` | The version number to assign to the RAP package |
-| `-RelativityServerRelease` | `2024` | The target Relativity Server release year (e.g., `2024`, `2025`) |
-| `-Configuration` | `Release` | The MSBuild build configuration |
+| `-AssemblyVersion` | `1.0.0` | The three-part version number to embed in the assembly versions (independent of the RAP version) |
+| `-RAPVersion` | `1.0.0.0` | The four-part version number to embed in the RAP package |
+| `-RelativityServerRelease` | `2024` | The target Relativity Server release year; must be one of: `2024`, `2025`, `2026` |
+| `-Configuration` | `Release` | The MSBuild build configuration (e.g., `Debug` or `Release`) |
 
 **Example with custom parameters:**
 
 ```powershell
-.\build.ps1 -Version 2.0.0.0 -RelativityServerRelease 2025 -Configuration Debug
+.\build.ps1 -AssemblyVersion 2.0.0 -RAPVersion 2.0.0.0 -RelativityServerRelease 2025 -Configuration Debug
 ```
 
 ### What the build script does
@@ -38,7 +39,7 @@ Run the build script from the repository root in PowerShell:
 1. Runs `dotnet restore` to restore NuGet packages for the solution
 2. Runs `npm install` in the `SampleRap.CustomPage` project to install front-end dependencies
 3. Runs `msbuild` to compile the full solution, writing build logs to `Artifacts/Logs/`
-4. Runs `relsvr-rap build` to package the compiled outputs into a RAP file
+4. Runs `relsvr-rap.exe build` to package the compiled outputs into a RAP file
 
 ## Build Artifacts
 
