@@ -57,17 +57,17 @@ function Step([string]$Message) {
 }
 
 # ---------------------------------------------------------------------------
-# 1. Verify Relativity.Server.RAPTool is installed
+# Verify prerequisites
 # ---------------------------------------------------------------------------
-Step "Checking that Relativity.Server.RAPTool dotnet tool is installed"
+Step "Verifying relsvr-rap.exe is available"
 
-$installedTool = dotnet tool list --global | Select-String "Relativity.Server.RAPTool"
-if ($LASTEXITCODE -ne 0 -or -not $installedTool) {
-    throw "The 'Relativity.Server.RAPTool' dotnet tool is not installed. Install it with: dotnet tool install --global Relativity.Server.RAPTool"
+$RelsvrRapPath = Get-Command relsvr-rap.exe -ErrorAction SilentlyContinue
+if (-not $RelsvrRapPath) {
+    throw "relsvr-rap.exe not found. Please ensure it is installed and available in your PATH."
 }
 
 # ---------------------------------------------------------------------------
-# 2. Restore NuGet and npm packages
+# 1. Restore NuGet and npm packages
 # ---------------------------------------------------------------------------
 Step "Restoring NuGet packages for SampleRap.sln"
 
@@ -81,7 +81,7 @@ if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
 Set-Location $PSScriptRoot
 
 # ---------------------------------------------------------------------------
-# 3. Build the solution
+# 2. Build the solution
 # ---------------------------------------------------------------------------
 Step "Building SampleRap.sln (configuration: $Configuration)"
 msbuild @("$PSScriptRoot\Source\SampleRap.sln",
@@ -97,11 +97,11 @@ msbuild @("$PSScriptRoot\Source\SampleRap.sln",
 if ($LASTEXITCODE -ne 0) { throw "msbuild failed." }
 
 # ---------------------------------------------------------------------------
-# 4. Build the RAP
+# 3. Build the RAP
 # ---------------------------------------------------------------------------
 Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServerRelease)"
 
-relsvr-rap build `
+relsvr-rap.exe build `
     --source "$PSScriptRoot" `
     --input "DevelopmentScripts\build.xml" `
     --version $RAPVersion `

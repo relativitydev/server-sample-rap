@@ -5,7 +5,7 @@ The `relsvr-rap` CLI builds Relativity Application Package (RAP) files from your
 ## Command Syntax
 
 ```text
-relsvr-rap build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--log-file <path>] [--log-level <level>]
+relsvr-rap.exe build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--log-file <path>] [--log-level <level>]
 ```
 
 ## Parameters
@@ -25,7 +25,7 @@ relsvr-rap build --source <path> --input <file> --version <version> --relativity
 From the repo root (`server-sample-rap`):
 
 ```powershell
-relsvr-rap build `
+relsvr-rap.exe build `
   --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.0.0.0" `
@@ -40,19 +40,19 @@ The repository build script (`build.ps1`) already runs this command after restor
 ### Basic Build
 
 ```powershell
-relsvr-rap build --source C:\MyApp --input DevelopmentScripts\build.xml --version 1.0.0.0 --relativity-server-release 2025
+relsvr-rap.exe build --source C:\MyApp --input DevelopmentScripts\build.xml --version 1.0.0.0 --relativity-server-release 2025
 ```
 
 ### Disable Warnings-As-Errors
 
 ```powershell
-relsvr-rap build --source C:\MyApp --input DevelopmentScripts\build.xml --version 2.0.0.0 --relativity-server-release 2025 --warnings-as-errors false
+relsvr-rap.exe build --source C:\MyApp --input DevelopmentScripts\build.xml --version 2.0.0.0 --relativity-server-release 2025 --warnings-as-errors false
 ```
 
 ### Full Example
 
 ```powershell
-relsvr-rap build `
+relsvr-rap.exe build `
   --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.5.0.0" `
