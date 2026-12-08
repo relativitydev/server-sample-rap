@@ -60,11 +60,12 @@ function Step([string]$Message) {
 # ---------------------------------------------------------------------------
 # Verify prerequisites
 # ---------------------------------------------------------------------------
-Step "Verifying relsvr-rap.exe is available"
+Step "Verifying relsvr-rap is available"
 
-$RelsvrRapPath = Get-Command relsvr-rap.exe -ErrorAction SilentlyContinue
+# Match any command shim (relsvr-rap.exe, relsvr-rap.cmd, ...) that a global tool install puts on PATH.
+$RelsvrRapPath = Get-Command relsvr-rap -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $RelsvrRapPath) {
-    throw "relsvr-rap.exe not found. Please ensure it is installed and available in your PATH."
+    throw "relsvr-rap not found. Install Server RAP Builder globally (dotnet tool install --global Relativity.Server.RAPTool) and make sure it is on your PATH."
 }
 
 # ---------------------------------------------------------------------------
@@ -122,7 +123,7 @@ if ([int]$RelativityServerRelease -ge 2026) {
     $RapBuildArgs += @("--target-framework-exemptions", "$PSScriptRoot\DevelopmentScripts\target-framework-exemptions.txt")
 }
 
-relsvr-rap.exe @RapBuildArgs
+& $RelsvrRapPath.Source @RapBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "relsvr-rap build failed." }
 
 Step "Done. RAP written to Artifacts\SampleRap.rap"
