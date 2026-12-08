@@ -108,12 +108,21 @@ Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServe
 $StagingDir = Join-Path $ArtifactsDir "SampleRap"
 if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
 
-relsvr-rap.exe build `
-    --source "$PSScriptRoot" `
-    --input "DevelopmentScripts\build.xml" `
-    --version $RAPVersion `
-    --relativity-server-release $RelativityServerRelease `
-    --log-file "$LogsDir\rapbuild.log"
+$RapBuildArgs = @(
+    "build",
+    "--source", "$PSScriptRoot",
+    "--input", "DevelopmentScripts\build.xml",
+    "--version", $RAPVersion,
+    "--relativity-server-release", $RelativityServerRelease,
+    "--log-file", "$LogsDir\rapbuild.log")
+
+# Server 2026 and later require every assembly in the RAP to target .NET Framework 4.8.1.
+# The third-party assemblies the custom page bundles do not, so they are listed as exemptions.
+if ([int]$RelativityServerRelease -ge 2026) {
+    $RapBuildArgs += @("--target-framework-exemptions", "$PSScriptRoot\DevelopmentScripts\target-framework-exemptions.txt")
+}
+
+relsvr-rap.exe @RapBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "relsvr-rap build failed." }
 
 Step "Done. RAP written to Artifacts\SampleRap.rap"
