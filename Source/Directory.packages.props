@@ -1,8 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <!-- The Relativity Server release the RAP targets. build.ps1 passes it in; builds without it (for example, from Visual Studio) target 2024. -->
+    <RelativityServerRelease Condition="'$(RelativityServerRelease)' == ''">2024</RelativityServerRelease>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="BCrypt-Official" Version="0.1.109" />
@@ -13,17 +15,41 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Web.Infrastructure" Version="1.0.0.0" />
-    <PackageVersion Include="Relativity.Server.Agent.SDK" Version="5000.0.2"/>
-    <PackageVersion Include="Relativity.Server.API.SDK" Version="5000.0.3"/>
-    <PackageVersion Include="Relativity.Server.CustomPages.SDK" Version="5000.0.2"/>
-    <PackageVersion Include="Relativity.Server.EventHandler.SDK" Version="5000.0.3"/>
-    <PackageVersion Include="Relativity.Server.Logging.Interfaces.SDK" Version="5000.1.1"/>
-    <PackageVersion Include="Relativity.Server.Logging.SDK" Version="5000.1.1"/>
-    <PackageVersion Include="Relativity.Server.Telemetry.APM.SDK" Version="5000.0.3"/>
     <PackageVersion Include="System.Buffers" Version="4.5.1" />
     <PackageVersion Include="System.Memory" Version="4.5.5" />
     <PackageVersion Include="System.Numerics.Vectors" Version="4.5.0" />
     <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
     <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+  </ItemGroup>
+  <!-- Each Relativity Server release supports its own SDK versions, and RAP Builder rejects a RAP built against the wrong ones. -->
+  <ItemGroup Condition="'$(RelativityServerRelease)' == '2024'">
+    <PackageVersion Include="Relativity.Server.Agent.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.API.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.CustomPages.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.EventHandler.SDK" Version="5000.0.3"/>
+    <PackageVersion Include="Relativity.Server.Kepler.SDK" Version="5000.0.2"/>
+    <PackageVersion Include="Relativity.Server.Logging.Interfaces.SDK" Version="5000.1.1"/>
+    <PackageVersion Include="Relativity.Server.Logging.SDK" Version="5000.1.1"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.APM.SDK" Version="5000.0.3"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RelativityServerRelease)' == '2025'">
+    <PackageVersion Include="Relativity.Server.Agent.SDK" Version="5001.1.1"/>
+    <PackageVersion Include="Relativity.Server.API.SDK" Version="5001.1.1"/>
+    <PackageVersion Include="Relativity.Server.CustomPages.SDK" Version="5001.1.1"/>
+    <PackageVersion Include="Relativity.Server.EventHandler.SDK" Version="5001.1.1"/>
+    <PackageVersion Include="Relativity.Server.Kepler.SDK" Version="5000.1.4"/>
+    <PackageVersion Include="Relativity.Server.Logging.Interfaces.SDK" Version="5003.0.0"/>
+    <PackageVersion Include="Relativity.Server.Logging.SDK" Version="5003.0.0"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.APM.SDK" Version="5000.2.2"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RelativityServerRelease)' == '2026'">
+    <PackageVersion Include="Relativity.Server.Agent.SDK" Version="5002.0.6"/>
+    <PackageVersion Include="Relativity.Server.API.SDK" Version="5002.0.6"/>
+    <PackageVersion Include="Relativity.Server.CustomPages.SDK" Version="5002.0.6"/>
+    <PackageVersion Include="Relativity.Server.EventHandler.SDK" Version="5002.0.6"/>
+    <PackageVersion Include="Relativity.Server.Kepler.SDK" Version="5001.0.7"/>
+    <PackageVersion Include="Relativity.Server.Logging.Interfaces.SDK" Version="5005.0.1"/>
+    <PackageVersion Include="Relativity.Server.Logging.SDK" Version="5005.0.1"/>
+    <PackageVersion Include="Relativity.Server.Telemetry.APM.SDK" Version="5001.0.5"/>
   </ItemGroup>
 </Project>

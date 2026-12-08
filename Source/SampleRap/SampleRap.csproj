@@ -20,6 +20,7 @@
   <ItemGroup>
     <PackageReference Include="Relativity.Server.Agent.SDK" />
     <PackageReference Include="Relativity.Server.EventHandler.SDK" />
+    <PackageReference Include="Relativity.Server.Kepler.SDK" />
     <PackageReference Include="Relativity.Server.Logging.Interfaces.SDK" />
     <PackageReference Include="Relativity.Server.Telemetry.APM.SDK" />
   </ItemGroup>

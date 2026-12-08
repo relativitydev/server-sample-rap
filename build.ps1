@@ -20,6 +20,7 @@
 .PARAMETER RelativityServerRelease
     The Relativity Server release year the RAP is targeting.
     Must be one of: "2024", "2025", "2026".
+    Also selects the Relativity SDK package versions for that release (see Source\Directory.packages.props).
     Defaults to "2024".
 
 .PARAMETER Configuration
@@ -71,7 +72,7 @@ if (-not $RelsvrRapPath) {
 # ---------------------------------------------------------------------------
 Step "Restoring NuGet packages for SampleRap.sln"
 
-dotnet restore "$PSScriptRoot\Source\SampleRap.sln"
+dotnet restore "$PSScriptRoot\Source\SampleRap.sln" "-p:RelativityServerRelease=$RelativityServerRelease"
 if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed." }
 
 Step "Restoring npm packages for SampleRap.CustomPage"
@@ -87,6 +88,7 @@ Step "Building SampleRap.sln (configuration: $Configuration)"
 msbuild @("$PSScriptRoot\Source\SampleRap.sln",
         ("/property:Configuration=$Configuration"),
         ("/property:Version=$AssemblyVersion"),
+        ("/property:RelativityServerRelease=$RelativityServerRelease"),
         ("/consoleloggerparameters:Summary"),
         ("/property:PublishWebProjects=True"),
         ("/nodeReuse:False"),
