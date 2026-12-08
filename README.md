@@ -7,7 +7,7 @@ This repository is a sample Relativity Application Package (RAP) project targeti
 Before running the build, ensure the following tools are installed and available on your `PATH`:
 
 - **[.NET SDK](https://dotnet.microsoft.com/download)** — required for `dotnet restore`
-- **[Visual Studio 2022 or later](https://visualstudio.microsoft.com/vs/)** (or [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/)) — required to compile the solution; includes MSBuild. [MSBuild must also be added to the PATH Environment Variable](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild)
+- **[Visual Studio 2022 or later](https://visualstudio.microsoft.com/vs/)** (or [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/)) — required to compile the solution; includes MSBuild. Install the **ASP.NET and web development** workload (in Build Tools: **Web development build tools**), which the custom page project needs. [MSBuild must also be added to the PATH Environment Variable](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild)
 - **[Node.js and npm](https://nodejs.org/)** — required to install front-end dependencies for the custom page
 - **[relsvr-rap CLI](relsvr-rap-Usage-Guide.md)** — Server RAP Builder, Relativity's RAP build tool. Install it as a global .NET tool so that `relsvr-rap` is on your `PATH`: `dotnet tool install --global Relativity.Server.RAPTool`
 
