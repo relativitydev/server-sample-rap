@@ -20,6 +20,7 @@
 .PARAMETER RelativityServerRelease
     The Relativity Server release year the RAP is targeting.
     Must be one of: "2024", "2025", "2026".
+    Also selects the Relativity SDK package versions for that release (see Source\Directory.packages.props).
     Defaults to "2024".
 
 .PARAMETER Configuration
@@ -59,11 +60,12 @@ function Step([string]$Message) {
 # ---------------------------------------------------------------------------
 # Verify prerequisites
 # ---------------------------------------------------------------------------
-Step "Verifying relsvr-rap.exe is available"
+Step "Verifying relsvr-rap is available"
 
-$RelsvrRapPath = Get-Command relsvr-rap.exe -ErrorAction SilentlyContinue
+# Match any command shim (relsvr-rap.exe, relsvr-rap.cmd, ...) that a global tool install puts on PATH.
+$RelsvrRapPath = Get-Command relsvr-rap -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $RelsvrRapPath) {
-    throw "relsvr-rap.exe not found. Please ensure it is installed and available in your PATH."
+    throw "relsvr-rap not found. Install Server RAP Builder globally (dotnet tool install --global Relativity.Server.RAPTool) and make sure it is on your PATH."
 }
 
 # ---------------------------------------------------------------------------
@@ -71,7 +73,7 @@ if (-not $RelsvrRapPath) {
 # ---------------------------------------------------------------------------
 Step "Restoring NuGet packages for SampleRap.sln"
 
-dotnet restore "$PSScriptRoot\Source\SampleRap.sln"
+dotnet restore "$PSScriptRoot\Source\SampleRap.sln" "-p:RelativityServerRelease=$RelativityServerRelease"
 if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed." }
 
 Step "Restoring npm packages for SampleRap.CustomPage"
@@ -87,6 +89,7 @@ Step "Building SampleRap.sln (configuration: $Configuration)"
 msbuild @("$PSScriptRoot\Source\SampleRap.sln",
         ("/property:Configuration=$Configuration"),
         ("/property:Version=$AssemblyVersion"),
+        ("/property:RelativityServerRelease=$RelativityServerRelease"),
         ("/consoleloggerparameters:Summary"),
         ("/property:PublishWebProjects=True"),
         ("/nodeReuse:False"),
@@ -101,12 +104,28 @@ if ($LASTEXITCODE -ne 0) { throw "msbuild failed." }
 # ---------------------------------------------------------------------------
 Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServerRelease)"
 
-relsvr-rap.exe build `
-    --source "$PSScriptRoot" `
-    --input "DevelopmentScripts\build.xml" `
-    --version $RAPVersion `
-    --relativity-server-release $RelativityServerRelease `
-    --log-file "$LogsDir\rapbuild.log"
+# relsvr-rap stages the RAP contents in Artifacts\SampleRap and refuses to overwrite
+# a staging folder left behind by an earlier failed build, so start from a clean one.
+# The folder is named after <Application name="SampleRap"> in DevelopmentScripts\build.xml;
+# keep the two in step if you rename the application.
+$StagingDir = Join-Path $ArtifactsDir "SampleRap"
+if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
+
+$RapBuildArgs = @(
+    "build",
+    "--source", "$PSScriptRoot",
+    "--input", "DevelopmentScripts\build.xml",
+    "--version", $RAPVersion,
+    "--relativity-server-release", $RelativityServerRelease,
+    "--log-file", "$LogsDir\rapbuild.log")
+
+# Server 2026 and later require every assembly in the RAP to target .NET Framework 4.8.1.
+# The third-party assemblies the custom page bundles do not, so they are listed as exemptions.
+if ([int]$RelativityServerRelease -ge 2026) {
+    $RapBuildArgs += @("--target-framework-exemptions", "$PSScriptRoot\DevelopmentScripts\target-framework-exemptions.txt")
+}
+
+& $RelsvrRapPath.Source @RapBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "relsvr-rap build failed." }
 
 Step "Done. RAP written to Artifacts\SampleRap.rap"

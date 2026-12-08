@@ -5,7 +5,7 @@ The `relsvr-rap` CLI builds Relativity Application Package (RAP) files from your
 ## Command Syntax
 
 ```text
-relsvr-rap.exe build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--log-file <path>] [--log-level <level>]
+relsvr-rap build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--target-framework-exemptions <file>] [--log-file <path>] [--log-level <level>]
 ```
 
 ## Parameters
@@ -15,8 +15,9 @@ relsvr-rap.exe build --source <path> --input <file> --version <version> --relati
 | --source | Yes | String | Repository root for the RAP build. Paths inside the input XML are resolved from this directory. |
 | --input | Yes | String | Path to the RAP build XML (for example, `DevelopmentScripts\build.xml`). Can be absolute or relative to --source. |
 | --version | Yes | String | RAP package version (for example, `1.0.0.0`). |
-| --relativity-server-release | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`). |
+| --relativity-server-release | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`, `2026`). |
 | --warnings-as-errors | No | Boolean | Treat warnings as build failures when set to `true`. |
+| --target-framework-exemptions | No | String | Path to a text file listing assembly filenames (one per line) to exempt from the .NET Framework 4.8.1 check for Server 2026 and later. This repository's list is `DevelopmentScripts\target-framework-exemptions.txt`. |
 | --log-file | No | String | File path for build logs (for example, `Artifacts\Logs\rapbuild.log`). |
 | --log-level | No | String | Logging verbosity. Typical values: `Debug`, `Information`, `Warning`, `Error`, `Fatal`. |
 
@@ -25,34 +26,35 @@ relsvr-rap.exe build --source <path> --input <file> --version <version> --relati
 From the repo root (`server-sample-rap`):
 
 ```powershell
-relsvr-rap.exe build `
+relsvr-rap build `
   --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.0.0.0" `
-  --relativity-server-release 2024 `
+  --relativity-server-release 2026 `
+  --target-framework-exemptions "DevelopmentScripts\target-framework-exemptions.txt" `
   --log-file "Artifacts\Logs\rapbuild.log"
 ```
 
-The repository build script (`build.ps1`) already runs this command after restore/build steps.
+The repository build script (`build.ps1`) already runs this command after restore/build steps. It passes `--target-framework-exemptions` only when targeting Server 2026 or later.
 
 ## Additional Examples
 
 ### Basic Build
 
 ```powershell
-relsvr-rap.exe build --source C:\MyApp --input DevelopmentScripts\build.xml --version 1.0.0.0 --relativity-server-release 2025
+relsvr-rap build --source C:\MyApp --input DevelopmentScripts\build.xml --version 1.0.0.0 --relativity-server-release 2025
 ```
 
 ### Disable Warnings-As-Errors
 
 ```powershell
-relsvr-rap.exe build --source C:\MyApp --input DevelopmentScripts\build.xml --version 2.0.0.0 --relativity-server-release 2025 --warnings-as-errors false
+relsvr-rap build --source C:\MyApp --input DevelopmentScripts\build.xml --version 2.0.0.0 --relativity-server-release 2025 --warnings-as-errors false
 ```
 
 ### Full Example
 
 ```powershell
-relsvr-rap.exe build `
+relsvr-rap build `
   --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.5.0.0" `
@@ -146,6 +148,8 @@ Artifacts/
 | Project input file does not exist | Invalid input` path | Ensure `DevelopmentScripts\build.xml` exists at the specified location |
 | Assembly not found in schema | `build.xml` and `application.xml` are out of sync | Add/update the assembly entry in `application.xml` |
 | Custom page GUID mismatch | GUID differs between files | Ensure the same GUID is used in both files |
+| Has a reference to an SDK version that is unsupported | Relativity SDK packages don't match the target release | Use the SDK versions for that release (`build.ps1 -RelativityServerRelease <year>` selects them) |
+| Targets an unsupported .NET Framework version | Server 2026 or later requires .NET Framework 4.8.1 | Retarget your own assemblies to 4.8.1; list third-party ones in the `--target-framework-exemptions` file |
 
 ## Return Codes
 
