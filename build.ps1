@@ -106,6 +106,8 @@ Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServe
 
 # relsvr-rap stages the RAP contents in Artifacts\SampleRap and refuses to overwrite
 # a staging folder left behind by an earlier failed build, so start from a clean one.
+# The folder is named after <Application name="SampleRap"> in DevelopmentScripts\build.xml;
+# keep the two in step if you rename the application.
 $StagingDir = Join-Path $ArtifactsDir "SampleRap"
 if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
 
