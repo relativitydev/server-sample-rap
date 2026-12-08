@@ -103,6 +103,11 @@ if ($LASTEXITCODE -ne 0) { throw "msbuild failed." }
 # ---------------------------------------------------------------------------
 Step "Building RAP with relsvr-rap (version $RAPVersion, target $RelativityServerRelease)"
 
+# relsvr-rap stages the RAP contents in Artifacts\SampleRap and refuses to overwrite
+# a staging folder left behind by an earlier failed build, so start from a clean one.
+$StagingDir = Join-Path $ArtifactsDir "SampleRap"
+if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
+
 relsvr-rap.exe build `
     --source "$PSScriptRoot" `
     --input "DevelopmentScripts\build.xml" `
