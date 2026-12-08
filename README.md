@@ -57,6 +57,13 @@ An exemption only skips the check. You are responsible for confirming that each 
 
 `build.ps1` passes `PublishWebProjects=True`, which publishes the site with `Properties/PublishProfiles/SampleRap.pubxml` into `Source/SampleRap.CustomPage/SampleRap.CustomPage`, the folder that `DevelopmentScripts/build.xml` packages as the custom page. C# files and everything under `Views` and `Content` are picked up automatically. Other files the site serves, such as the bootstrap files from `node_modules`, are listed as `Content` items in the project file, so add new ones there.
 
+#### Working in Visual Studio
+
+You can open `Source/SampleRap.sln` in Visual Studio to edit and build the code, but publish the custom page with `build.ps1`, not from Visual Studio:
+
+- Visual Studio treats the SDK-style custom page as a class library, not a web project. Its **Publish** dialog doesn't offer `SampleRap.pubxml` and offers to create a plain folder profile instead, which skips the `Web.config` transform and the folder that `build.xml` packages. Don't create or commit one.
+- There is no local run or debug (F5) for the custom page. It runs inside Relativity, so test it by installing the RAP on a Relativity Server instance.
+
 ## Build Artifacts
 
 After a successful build, the following files are created under the `Artifacts/` directory:
