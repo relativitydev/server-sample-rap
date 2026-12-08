@@ -51,6 +51,12 @@ For Server 2026 and later, Server RAP Builder checks that every assembly in the 
 
 An exemption only skips the check. You are responsible for confirming that each exempted assembly, and the application as a whole, stays compatible with Relativity Server 2026 and later. Retarget your own assemblies to .NET Framework 4.8.1 instead of exempting them.
 
+### The custom page project
+
+`SampleRap.CustomPage` is an ASP.NET MVC 5 application in an SDK-style project. `Microsoft.NET.Sdk` compiles it, and the project then imports Visual Studio's `Microsoft.WebApplication.targets` to transform `Web.config` and publish the site. That import is why the custom page needs MSBuild from Visual Studio (with the ASP.NET and web development workload) rather than `dotnet build`.
+
+`build.ps1` passes `PublishWebProjects=True`, which publishes the site with `Properties/PublishProfiles/SampleRap.pubxml` into `Source/SampleRap.CustomPage/SampleRap.CustomPage`, the folder that `DevelopmentScripts/build.xml` packages as the custom page. C# files and everything under `Views` and `Content` are picked up automatically. Other files the site serves, such as the bootstrap files from `node_modules`, are listed as `Content` items in the project file, so add new ones there.
+
 ## Build Artifacts
 
 After a successful build, the following files are created under the `Artifacts/` directory:
