@@ -3,6 +3,9 @@
        and Visual Studio's WebApplication targets (imported after the SDK targets) publish it. -->
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
+    <!-- .NET Framework 4.8.1 is required for Relativity Server 2026 and later RAPs.
+         For Server 2024 and Server 2025 RAPs we don't recommend 4.8.1: target the .NET Framework
+         version that release supports, unless every Relativity server has 4.8.1 installed. -->
     <TargetFramework>net481</TargetFramework>
     <RuntimeIdentifier>win</RuntimeIdentifier>
     <OutputPath>bin\</OutputPath>
