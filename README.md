@@ -2,6 +2,8 @@
 
 This repository is a sample Relativity Application Package (RAP) project targeting Relativity Server. It demonstrates the structure and tooling required to build a RAP that includes a compiled .NET assembly and an ASP.NET MVC custom page. It is intended as a reference for developers building Relativity Server applications.
 
+> **Note:** This sample is only intended as an easy-to-use example of how to build a RAP with Server RAP Builder. It is not a template for a production application: review its project settings, package versions and target framework against your own application's requirements before reusing them. For example, both projects target .NET Framework 4.8.1, which Server 2026 and later require; for Server 2024 and Server 2025 RAPs, we don't recommend 4.8.1 unless every Relativity server has it installed.
+
 ## Prerequisites
 
 Before running the build, ensure the following tools are installed and available on your `PATH`:
