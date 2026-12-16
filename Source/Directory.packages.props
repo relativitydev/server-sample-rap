@@ -3,8 +3,8 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <!-- The Relativity Server release the RAP targets. build.ps1 passes it in; builds without it (for example, from Visual Studio) target 2024. -->
-    <RelativityServerRelease Condition="'$(RelativityServerRelease)' == ''">2024</RelativityServerRelease>
+    <!-- The Relativity Server release the RAP targets. build.ps1 passes it in; builds without it (for example, from Visual Studio) target 2026. -->
+    <RelativityServerRelease Condition="'$(RelativityServerRelease)' == ''">2026</RelativityServerRelease>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="BCrypt-Official" Version="0.1.109" />

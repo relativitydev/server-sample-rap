@@ -21,7 +21,7 @@
     The Relativity Server release year the RAP is targeting.
     Must be one of: "2024", "2025", "2026".
     Also selects the Relativity SDK package versions for that release (see Source\Directory.packages.props).
-    Defaults to "2024".
+    Defaults to "2026".
 
 .PARAMETER Configuration
     The MSBuild build configuration to use (e.g. "Debug" or "Release").
@@ -40,7 +40,7 @@ param(
     [string]$RAPVersion = "1.0.0.0",
 
     [ValidateSet("2024", "2025", "2026")]
-    [string]$RelativityServerRelease = "2024",
+    [string]$RelativityServerRelease = "2026",
 
     [string]$Configuration = "Release"
 )

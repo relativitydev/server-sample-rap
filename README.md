@@ -27,7 +27,7 @@ Run the build script from the repository root in PowerShell, passing the Relativ
 |-----------|---------|-------------|
 | `-AssemblyVersion` | `1.0.0` | The three-part version number to embed in the assembly versions (independent of the RAP version) |
 | `-RAPVersion` | `1.0.0.0` | The four-part version number to embed in the RAP package |
-| `-RelativityServerRelease` | `2024` | The target Relativity Server release year; must be one of: `2024`, `2025`, `2026`. Also selects the matching Relativity SDK package versions |
+| `-RelativityServerRelease` | `2026` | The target Relativity Server release year; must be one of: `2024`, `2025`, `2026`. Also selects the matching Relativity SDK package versions |
 | `-Configuration` | `Release` | The MSBuild build configuration (e.g., `Debug` or `Release`) |
 
 **Example with custom parameters:**
@@ -45,7 +45,7 @@ Run the build script from the repository root in PowerShell, passing the Relativ
 
 ### Relativity SDK versions
 
-Each Relativity Server release supports its own versions of the Relativity SDK packages, and Server RAP Builder rejects a RAP built against the wrong ones. `Source/Directory.packages.props` pins the SDK versions for each release, and `build.ps1` picks the set that matches `-RelativityServerRelease`. Builds that don't pass a release (for example, from Visual Studio) use the 2024 set.
+Each Relativity Server release supports its own versions of the Relativity SDK packages, and Server RAP Builder rejects a RAP built against the wrong ones. `Source/Directory.packages.props` pins the SDK versions for each release, and `build.ps1` picks the set that matches `-RelativityServerRelease`. Builds that don't pass a release (for example, from Visual Studio) use the 2026 set.
 
 ### Targeting Server 2026 and later
 
