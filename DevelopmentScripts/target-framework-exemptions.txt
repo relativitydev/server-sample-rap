@@ -1,0 +1,40 @@
+# Assemblies exempted from the .NET Framework 4.8.1 target-framework check that
+# relsvr-rap runs for Relativity Server 2026 and later.
+#
+# build.ps1 passes this file with --target-framework-exemptions when
+# -RelativityServerRelease is 2026. Earlier releases skip the check.
+#
+# Format: one assembly filename per line, matched case-insensitively by bare filename
+# wherever it sits in the RAP (no path prefix). Blank lines and lines starting with '#'
+# are ignored.
+#
+# Every entry below is a third-party or Microsoft assembly that the custom page bundles
+# and that targets an earlier .NET Framework (or has no TargetFrameworkAttribute).
+# Exempting an assembly only skips the check: you are responsible for confirming that it,
+# and the application as a whole, stays compatible with Relativity Server 2026 and later.
+# Do not add your own assemblies here; retarget them to .NET Framework 4.8.1 instead.
+
+# ASP.NET MVC 5 (Microsoft.AspNet.Mvc, Microsoft.AspNet.Razor, Microsoft.AspNet.WebPages, Microsoft.Web.Infrastructure)
+Microsoft.Web.Infrastructure.dll
+System.Web.Helpers.dll
+System.Web.Mvc.dll
+System.Web.Razor.dll
+System.Web.WebPages.Deployment.dll
+System.Web.WebPages.dll
+System.Web.WebPages.Razor.dll
+
+# BCrypt (BCrypt-Official, BCrypt.Net-Core)
+BCrypt.Net-Core.dll
+BCrypt.Net.dll
+
+# Microsoft.Extensions abstractions and their dependencies
+Microsoft.Bcl.AsyncInterfaces.dll
+Microsoft.Extensions.DependencyInjection.Abstractions.dll
+Microsoft.Extensions.Logging.Abstractions.dll
+
+# System.* compatibility packages
+System.Buffers.dll
+System.Memory.dll
+System.Numerics.Vectors.dll
+System.Runtime.CompilerServices.Unsafe.dll
+System.Threading.Tasks.Extensions.dll
